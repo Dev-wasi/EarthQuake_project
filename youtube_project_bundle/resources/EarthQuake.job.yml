@@ -1,0 +1,32 @@
+resources:
+  jobs:
+    YT_Earthquake_Project:
+      name: YT_Earthquake_Project
+      tasks:
+        - task_key: Ingestion_Bronze
+          notebook_task:
+            notebook_path: ../src/Notebooks/Ingestion_to_brroze.ipynb
+            base_parameters:
+              catalog_name: ${var.catalog}
+            source: WORKSPACE
+        - task_key: Braonze_sliver_EQ
+          depends_on:
+            - task_key: Ingestion_Bronze
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.Bronze_Silver_EarthQuake_etl.id}
+        - task_key: EarthQuake_Dashboard
+          depends_on:
+            - task_key: Braonze_sliver_EQ
+          dashboard_task:
+            subscription:
+              attachment:
+                page_attachment: {}
+            warehouse_id: f3a0b064630193c5
+            dashboard_id: ${resources.dashboards.earthquake_monitor.id}
+      queue:
+        enabled: true
+      parameters:
+        - name: catalog_name
+          default: ${var.catalog}
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/advicewasi@gmail.com

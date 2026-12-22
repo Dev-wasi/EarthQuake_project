@@ -1,0 +1,27 @@
+# The main pipeline for youtube_project_bundle
+
+resources:
+  pipelines:
+    Bronze_Silver_EarthQuake_etl:
+      name: Bronze_Silver
+      configuration:
+        catalog_name: ${var.catalog}
+      libraries:
+        - glob:
+            include: ../src/DLT_PIPELINE/Bronze_Silver/transformations/**
+      schema: silver
+      continuous: false
+      development: false
+      photon: true
+      channel: CURRENT
+      catalog: ${var.catalog}
+      serverless: true
+      root_path: ../src/DLT_PIPELINE/Bronze_Silver
+      parent_path: /Workspace/youtube_wasi_project/youtube_wasi_project/youtube_project_bundle/src/DLT_PIPELINE
+      testing:
+        sources:
+          - glob:
+              include: /Workspace/youtube_wasi_project/youtube_wasi_project/youtube_project_bundle/src/DLT_PIPELINE/New
+                Pipeline 2026-12-14 17:02/tests/**
+
+

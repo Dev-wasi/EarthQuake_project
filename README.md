@@ -1,1 +1,1 @@
-# youtube_wasi_project
+# EarthQuake_project
